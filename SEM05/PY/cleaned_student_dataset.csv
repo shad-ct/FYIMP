@@ -1,0 +1,12 @@
+Student_ID,Student_Name,Department,Attendance,Internal_Marks,External_Marks,Total_Marks,Result
+11,Rahul,Computer Science,90.0,25.0,72.0,97.0,Pass
+2,Diya,Commerce,92.0,25.0,70.0,95.0,Pass
+6,Isha,Computer Science,95.0,24.0,68.0,92.0,Pass
+10,Sneha,Arts,85.0,23.0,62.0,85.0,Pass
+1,Aarav,Computer Science,88.0,22.0,60.0,82.0,Pass
+8,Ananya,Computer Science,86.5,21.0,58.0,79.0,Pass
+5,Rohan,Commerce,81.0,20.0,55.0,75.0,Pass
+9,Arjun,Commerce,79.0,19.0,52.0,71.0,Pass
+4,Meera,Arts,75.0,18.0,45.0,63.0,Pass
+7,Vikram,Arts,68.0,15.0,40.0,55.0,Fail
+3,Kabir,Computer Science,86.5,21.272727272727273,58.36363636363637,,Fail

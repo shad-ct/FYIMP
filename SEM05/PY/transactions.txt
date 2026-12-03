@@ -1,0 +1,4 @@
+deposit,5000
+withdraw,1500
+deposit,2000
+withdraw,800

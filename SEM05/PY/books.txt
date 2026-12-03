@@ -1,0 +1,9 @@
+B01,Python Basics,Ravi Kumar
+B02,Data Structures,Meena Rao
+B03,Statistics for Data Science,Anil Shah
+B01,Python Basics,Ravi Kumar
+B02,Data Structures,Meena Rao
+B03,Statistics for Data Science,Anil Shah
+B01,Python Basics,Ravi Kumar
+B02,Data Structures,Meena Rao
+B03,Statistics for Data Science,Anil Shah

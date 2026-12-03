@@ -1,0 +1,6 @@
+SALARY REPORT
+Number of employees: 4
+Total salary: 220000.0
+Average salary: 55000.0
+Highest salary: 75000.0
+Lowest salary: 38000.0

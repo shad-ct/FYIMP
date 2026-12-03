@@ -1,0 +1,13 @@
+Student_ID,Student_Name,Gender,Department,Attendance,Internal_Marks,External_Marks,Total_Marks
+1,Aarav,M,Computer Science,88.0,22.0,60.0,82.0
+2,Diya,F,Commerce,92.0,25.0,70.0,95.0
+3,Kabir,M,Computer Science,,,,
+4,Meera,F,Arts,75.0,18.0,45.0,63.0
+5,Rohan,M,Commerce,81.0,20.0,55.0,75.0
+6,Isha,F,Computer Science,95.0,24.0,68.0,92.0
+7,Vikram,M,Arts,68.0,15.0,40.0,55.0
+8,Ananya,F,Computer Science,,21.0,58.0,79.0
+9,Arjun,M,Commerce,79.0,19.0,52.0,71.0
+10,Sneha,F,Arts,85.0,23.0,62.0,85.0
+11,Rahul,M,Computer Science,90.0,25.0,72.0,97.0
+1,Aarav,M,Computer Science,88.0,22.0,60.0,82.0

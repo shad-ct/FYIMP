@@ -1,0 +1,1421 @@
+{
+ "cells": [
+  {
+   "cell_type": "markdown",
+   "id": "cell-00",
+   "metadata": {},
+   "source": [
+    "# Module 1 - Python Lab Questions\n",
+    "\n",
+    "**Topics:** Lists, Tuples, Strings, Dictionaries, File Handling\n",
+    "\n",
+    "Each question is written in a markdown cell, and the answer is the Python code cell below it."
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "cell-01",
+   "metadata": {},
+   "source": [
+    "## Q1. Find the second-largest element in a list\n",
+    "\n",
+    "Write a Python program to find the second-largest element in a list."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 1,
+   "id": "cell-02",
+   "metadata": {
+    "execution": {
+     "iopub.execute_input": "2026-11-12T13:33:10.725318Z",
+     "iopub.status.busy": "2026-11-12T13:33:10.724921Z",
+     "iopub.status.idle": "2026-11-12T13:33:10.731592Z",
+     "shell.execute_reply": "2026-11-12T13:33:10.730441Z"
+    }
+   },
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "List: [45, 67, 32, 89, 56, 89]\n",
+      "Second largest element: 67\n"
+     ]
+    }
+   ],
+   "source": [
+    "numbers = [45, 67, 32, 89, 56, 89]\n",
+    "\n",
+    "unique = list(set(numbers))   # remove duplicates first\n",
+    "unique.sort()\n",
+    "\n",
+    "print(\"List:\", numbers)\n",
+    "print(\"Second largest element:\", unique[-2])"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "cell-03",
+   "metadata": {},
+   "source": [
+    "## Q2. Remove duplicate elements from a list\n",
+    "\n",
+    "Write a Python program to remove duplicate elements from a list."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 2,
+   "id": "cell-04",
+   "metadata": {
+    "execution": {
+     "iopub.execute_input": "2026-11-12T13:33:10.734567Z",
+     "iopub.status.busy": "2026-11-12T13:33:10.734238Z",
+     "iopub.status.idle": "2026-11-12T13:33:10.739742Z",
+     "shell.execute_reply": "2026-11-12T13:33:10.738507Z"
+    }
+   },
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Original list: [1, 2, 2, 3, 4, 4, 5, 5, 6]\n",
+      "List without duplicates: [1, 2, 3, 4, 5, 6]\n"
+     ]
+    }
+   ],
+   "source": [
+    "numbers = [1, 2, 2, 3, 4, 4, 5, 5, 6]\n",
+    "\n",
+    "unique = []\n",
+    "for n in numbers:\n",
+    "    if n not in unique:\n",
+    "        unique.append(n)\n",
+    "\n",
+    "print(\"Original list:\", numbers)\n",
+    "print(\"List without duplicates:\", unique)"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "cell-05",
+   "metadata": {},
+   "source": [
+    "## Q3. Find the frequency of elements in a list\n",
+    "\n",
+    "Write a Python program to find the frequency of each element in a list."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 3,
+   "id": "cell-06",
+   "metadata": {
+    "execution": {
+     "iopub.execute_input": "2026-11-12T13:33:10.742361Z",
+     "iopub.status.busy": "2026-11-12T13:33:10.742082Z",
+     "iopub.status.idle": "2026-11-12T13:33:10.747571Z",
+     "shell.execute_reply": "2026-11-12T13:33:10.746392Z"
+    }
+   },
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "List: [1, 2, 2, 3, 3, 3, 4, 4, 4, 4]\n",
+      "Frequency of each element:\n",
+      "1 -> 1\n",
+      "2 -> 2\n",
+      "3 -> 3\n",
+      "4 -> 4\n"
+     ]
+    }
+   ],
+   "source": [
+    "numbers = [1, 2, 2, 3, 3, 3, 4, 4, 4, 4]\n",
+    "\n",
+    "frequency = {}\n",
+    "for n in numbers:\n",
+    "    if n in frequency:\n",
+    "        frequency[n] += 1\n",
+    "    else:\n",
+    "        frequency[n] = 1\n",
+    "\n",
+    "print(\"List:\", numbers)\n",
+    "print(\"Frequency of each element:\")\n",
+    "for key, value in frequency.items():\n",
+    "    print(key, \"->\", value)"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "cell-07",
+   "metadata": {},
+   "source": [
+    "## Q4. Convert a tuple into a list and modify it\n",
+    "\n",
+    "Write a Python program to convert a tuple into a list, modify the list, and convert it back."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 4,
+   "id": "cell-08",
+   "metadata": {
+    "execution": {
+     "iopub.execute_input": "2026-11-12T13:33:10.750013Z",
+     "iopub.status.busy": "2026-11-12T13:33:10.749766Z",
+     "iopub.status.idle": "2026-11-12T13:33:10.754054Z",
+     "shell.execute_reply": "2026-11-12T13:33:10.753125Z"
+    }
+   },
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Converted list: [10, 20, 30, 40]\n",
+      "Modified list: [100, 20, 30, 40, 50]\n",
+      "Back to tuple: (100, 20, 30, 40, 50)\n"
+     ]
+    }
+   ],
+   "source": [
+    "t = (10, 20, 30, 40)\n",
+    "\n",
+    "lst = list(t)\n",
+    "print(\"Converted list:\", lst)\n",
+    "\n",
+    "lst[0] = 100        # modify an element\n",
+    "lst.append(50)      # add an element\n",
+    "print(\"Modified list:\", lst)\n",
+    "\n",
+    "t = tuple(lst)\n",
+    "print(\"Back to tuple:\", t)"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "cell-09",
+   "metadata": {},
+   "source": [
+    "## Q5. Find the common elements in two tuples\n",
+    "\n",
+    "Write a Python program to find the common elements in two tuples."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 5,
+   "id": "cell-10",
+   "metadata": {
+    "execution": {
+     "iopub.execute_input": "2026-11-12T13:33:10.756472Z",
+     "iopub.status.busy": "2026-11-12T13:33:10.756239Z",
+     "iopub.status.idle": "2026-11-12T13:33:10.760931Z",
+     "shell.execute_reply": "2026-11-12T13:33:10.759648Z"
+    }
+   },
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Tuple 1: (1, 2, 3, 4, 5)\n",
+      "Tuple 2: (4, 5, 6, 7, 8)\n",
+      "Common elements: (4, 5)\n"
+     ]
+    }
+   ],
+   "source": [
+    "t1 = (1, 2, 3, 4, 5)\n",
+    "t2 = (4, 5, 6, 7, 8)\n",
+    "\n",
+    "common = []\n",
+    "for item in t1:\n",
+    "    if item in t2 and item not in common:\n",
+    "        common.append(item)\n",
+    "\n",
+    "print(\"Tuple 1:\", t1)\n",
+    "print(\"Tuple 2:\", t2)\n",
+    "print(\"Common elements:\", tuple(common))"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "cell-11",
+   "metadata": {},
+   "source": [
+    "## Q6. Reverse a list and a tuple without using reverse()\n",
+    "\n",
+    "Write a Python program to reverse a list and a tuple without using the built-in `reverse()` method."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 6,
+   "id": "cell-12",
+   "metadata": {
+    "execution": {
+     "iopub.execute_input": "2026-11-12T13:33:10.763630Z",
+     "iopub.status.busy": "2026-11-12T13:33:10.763333Z",
+     "iopub.status.idle": "2026-11-12T13:33:10.768398Z",
+     "shell.execute_reply": "2026-11-12T13:33:10.767795Z"
+    }
+   },
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Original list: [1, 2, 3, 4, 5]\n",
+      "Reversed list: [5, 4, 3, 2, 1]\n",
+      "Original tuple: (10, 20, 30, 40)\n",
+      "Reversed tuple: (40, 30, 20, 10)\n"
+     ]
+    }
+   ],
+   "source": [
+    "lst = [1, 2, 3, 4, 5]\n",
+    "\n",
+    "reversed_list = []\n",
+    "for i in range(len(lst) - 1, -1, -1):\n",
+    "    reversed_list.append(lst[i])\n",
+    "\n",
+    "print(\"Original list:\", lst)\n",
+    "print(\"Reversed list:\", reversed_list)\n",
+    "\n",
+    "t = (10, 20, 30, 40)\n",
+    "\n",
+    "reversed_tuple = ()\n",
+    "for i in range(len(t) - 1, -1, -1):\n",
+    "    reversed_tuple = reversed_tuple + (t[i],)\n",
+    "\n",
+    "print(\"Original tuple:\", t)\n",
+    "print(\"Reversed tuple:\", reversed_tuple)"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "cell-13",
+   "metadata": {},
+   "source": [
+    "## Q7. Reverse a given string\n",
+    "\n",
+    "Write a Python program to reverse a given string."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 7,
+   "id": "cell-14",
+   "metadata": {
+    "execution": {
+     "iopub.execute_input": "2026-11-12T13:33:10.770949Z",
+     "iopub.status.busy": "2026-11-12T13:33:10.770708Z",
+     "iopub.status.idle": "2026-11-12T13:33:10.774793Z",
+     "shell.execute_reply": "2026-11-12T13:33:10.773894Z"
+    }
+   },
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Original string: Python Programming\n",
+      "Reversed string: gnimmargorP nohtyP\n"
+     ]
+    }
+   ],
+   "source": [
+    "text = \"Python Programming\"\n",
+    "\n",
+    "reversed_text = \"\"\n",
+    "for ch in text:\n",
+    "    reversed_text = ch + reversed_text\n",
+    "\n",
+    "print(\"Original string:\", text)\n",
+    "print(\"Reversed string:\", reversed_text)"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "cell-15",
+   "metadata": {},
+   "source": [
+    "## Q8. Cricket player runs\n",
+    "\n",
+    "A cricket player scored the following runs in five matches: 45, 67, 32, 89 and 56.\n",
+    "Store the scores in a list and calculate the total, average and highest score."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 8,
+   "id": "cell-16",
+   "metadata": {
+    "execution": {
+     "iopub.execute_input": "2026-11-12T13:33:10.778458Z",
+     "iopub.status.busy": "2026-11-12T13:33:10.778219Z",
+     "iopub.status.idle": "2026-11-12T13:33:10.782678Z",
+     "shell.execute_reply": "2026-11-12T13:33:10.781601Z"
+    }
+   },
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Runs: [45, 67, 32, 89, 56]\n",
+      "Total score: 289\n",
+      "Average score: 57.8\n",
+      "Highest score: 89\n"
+     ]
+    }
+   ],
+   "source": [
+    "runs = [45, 67, 32, 89, 56]\n",
+    "\n",
+    "total = sum(runs)\n",
+    "average = total / len(runs)\n",
+    "highest = max(runs)\n",
+    "\n",
+    "print(\"Runs:\", runs)\n",
+    "print(\"Total score:\", total)\n",
+    "print(\"Average score:\", average)\n",
+    "print(\"Highest score:\", highest)"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "cell-17",
+   "metadata": {},
+   "source": [
+    "---\n",
+    "# 6. Student Management System"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "cell-18",
+   "metadata": {},
+   "source": [
+    "## Q1. Create a dictionary of five students and display all details\n",
+    "\n",
+    "Create a dictionary containing the roll number, name and marks of five students. Display all student details."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 9,
+   "id": "cell-19",
+   "metadata": {
+    "execution": {
+     "iopub.execute_input": "2026-11-12T13:33:10.786102Z",
+     "iopub.status.busy": "2026-11-12T13:33:10.785864Z",
+     "iopub.status.idle": "2026-11-12T13:33:10.791214Z",
+     "shell.execute_reply": "2026-11-12T13:33:10.790466Z"
+    }
+   },
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Roll  Name    Marks\n",
+      "101   Aarav   [78, 85, 66]\n",
+      "102   Diya   [45, 52, 38]\n",
+      "103   Kabir   [91, 88, 95]\n",
+      "104   Meera   [60, 72, 55]\n",
+      "105   Rohan   [30, 41, 49]\n"
+     ]
+    }
+   ],
+   "source": [
+    "students = {\n",
+    "    101: {\"name\": \"Aarav\", \"marks\": [78, 85, 66]},\n",
+    "    102: {\"name\": \"Diya\", \"marks\": [45, 52, 38]},\n",
+    "    103: {\"name\": \"Kabir\", \"marks\": [91, 88, 95]},\n",
+    "    104: {\"name\": \"Meera\", \"marks\": [60, 72, 55]},\n",
+    "    105: {\"name\": \"Rohan\", \"marks\": [30, 41, 49]},\n",
+    "}\n",
+    "\n",
+    "print(\"Roll  Name    Marks\")\n",
+    "for roll, info in students.items():\n",
+    "    print(roll, \" \", info[\"name\"], \" \", info[\"marks\"])"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "cell-20",
+   "metadata": {},
+   "source": [
+    "## Q2. Find the student who scored the highest marks"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 10,
+   "id": "cell-21",
+   "metadata": {
+    "execution": {
+     "iopub.execute_input": "2026-11-12T13:33:10.794220Z",
+     "iopub.status.busy": "2026-11-12T13:33:10.793985Z",
+     "iopub.status.idle": "2026-11-12T13:33:10.798947Z",
+     "shell.execute_reply": "2026-11-12T13:33:10.797697Z"
+    }
+   },
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Highest scoring student: Kabir (Roll 103 )\n",
+      "Total marks: 274\n"
+     ]
+    }
+   ],
+   "source": [
+    "topper_roll = None\n",
+    "topper_name = None\n",
+    "best_total = -1\n",
+    "\n",
+    "for roll, info in students.items():\n",
+    "    total = sum(info[\"marks\"])\n",
+    "    if total > best_total:\n",
+    "        best_total = total\n",
+    "        topper_roll = roll\n",
+    "        topper_name = info[\"name\"]\n",
+    "\n",
+    "print(\"Highest scoring student:\", topper_name, \"(Roll\", topper_roll, \")\")\n",
+    "print(\"Total marks:\", best_total)"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "cell-22",
+   "metadata": {},
+   "source": [
+    "## Q3. Display students who scored more than 50 marks\n",
+    "\n",
+    "A student's average of the subject marks is used here as the score."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 11,
+   "id": "cell-23",
+   "metadata": {
+    "execution": {
+     "iopub.execute_input": "2026-11-12T13:33:10.801619Z",
+     "iopub.status.busy": "2026-11-12T13:33:10.801336Z",
+     "iopub.status.idle": "2026-11-12T13:33:10.806465Z",
+     "shell.execute_reply": "2026-11-12T13:33:10.805153Z"
+    }
+   },
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Students with average marks more than 50:\n",
+      "Aarav - 76.33\n",
+      "Kabir - 91.33\n",
+      "Meera - 62.33\n"
+     ]
+    }
+   ],
+   "source": [
+    "print(\"Students with average marks more than 50:\")\n",
+    "\n",
+    "for roll, info in students.items():\n",
+    "    average = sum(info[\"marks\"]) / len(info[\"marks\"])\n",
+    "    if average > 50:\n",
+    "        print(info[\"name\"], \"-\", round(average, 2))"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "cell-24",
+   "metadata": {},
+   "source": [
+    "## Q4. Calculate and display the total and average marks of each student"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 12,
+   "id": "cell-25",
+   "metadata": {
+    "execution": {
+     "iopub.execute_input": "2026-11-12T13:33:10.809191Z",
+     "iopub.status.busy": "2026-11-12T13:33:10.808915Z",
+     "iopub.status.idle": "2026-11-12T13:33:10.814565Z",
+     "shell.execute_reply": "2026-11-12T13:33:10.813260Z"
+    }
+   },
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Aarav -> Total: 229  Average: 76.33\n",
+      "Diya -> Total: 135  Average: 45.0\n",
+      "Kabir -> Total: 274  Average: 91.33\n",
+      "Meera -> Total: 187  Average: 62.33\n",
+      "Rohan -> Total: 120  Average: 40.0\n"
+     ]
+    }
+   ],
+   "source": [
+    "for roll, info in students.items():\n",
+    "    total = sum(info[\"marks\"])\n",
+    "    average = total / len(info[\"marks\"])\n",
+    "    print(info[\"name\"], \"-> Total:\", total, \" Average:\", round(average, 2))"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "cell-26",
+   "metadata": {},
+   "source": [
+    "## Q5. Search for a student by roll number"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 13,
+   "id": "cell-27",
+   "metadata": {
+    "execution": {
+     "iopub.execute_input": "2026-11-12T13:33:10.817316Z",
+     "iopub.status.busy": "2026-11-12T13:33:10.817060Z",
+     "iopub.status.idle": "2026-11-12T13:33:10.822371Z",
+     "shell.execute_reply": "2026-11-12T13:33:10.821070Z"
+    }
+   },
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Student found:\n",
+      "Roll: 103\n",
+      "Name: Kabir\n",
+      "Marks: [91, 88, 95]\n"
+     ]
+    }
+   ],
+   "source": [
+    "roll_to_search = 103\n",
+    "\n",
+    "if roll_to_search in students:\n",
+    "    print(\"Student found:\")\n",
+    "    print(\"Roll:\", roll_to_search)\n",
+    "    print(\"Name:\", students[roll_to_search][\"name\"])\n",
+    "    print(\"Marks:\", students[roll_to_search][\"marks\"])\n",
+    "else:\n",
+    "    print(\"Student with roll number\", roll_to_search, \"not found\")"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "cell-28",
+   "metadata": {},
+   "source": [
+    "## Q6. Convert two lists into a dictionary"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 14,
+   "id": "cell-29",
+   "metadata": {
+    "execution": {
+     "iopub.execute_input": "2026-11-12T13:33:10.825325Z",
+     "iopub.status.busy": "2026-11-12T13:33:10.825088Z",
+     "iopub.status.idle": "2026-11-12T13:33:10.830110Z",
+     "shell.execute_reply": "2026-11-12T13:33:10.828857Z"
+    }
+   },
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "{201: 'Isha', 202: 'Vikram', 203: 'Ananya'}\n"
+     ]
+    }
+   ],
+   "source": [
+    "roll_numbers = [201, 202, 203]\n",
+    "names = [\"Isha\", \"Vikram\", \"Ananya\"]\n",
+    "\n",
+    "student_dict = dict(zip(roll_numbers, names))\n",
+    "\n",
+    "print(student_dict)"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "cell-30",
+   "metadata": {},
+   "source": [
+    "---\n",
+    "# 7. Employee Management System"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "cell-31",
+   "metadata": {},
+   "source": [
+    "## Q1. Display the employee who receives the highest salary"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 15,
+   "id": "cell-32",
+   "metadata": {
+    "execution": {
+     "iopub.execute_input": "2026-11-12T13:33:10.833147Z",
+     "iopub.status.busy": "2026-11-12T13:33:10.832819Z",
+     "iopub.status.idle": "2026-11-12T13:33:10.838149Z",
+     "shell.execute_reply": "2026-11-12T13:33:10.836660Z"
+    }
+   },
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Employee with highest salary: 1004\n",
+      "Salary: 75000\n"
+     ]
+    }
+   ],
+   "source": [
+    "salaries = {1001: 45000, 1002: 62000, 1003: 38000, 1004: 75000}\n",
+    "\n",
+    "highest_id = max(salaries, key=salaries.get)\n",
+    "\n",
+    "print(\"Employee with highest salary:\", highest_id)\n",
+    "print(\"Salary:\", salaries[highest_id])"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "cell-33",
+   "metadata": {},
+   "source": [
+    "## Q2. Increase the salary of each employee by 10%"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 16,
+   "id": "cell-34",
+   "metadata": {
+    "execution": {
+     "iopub.execute_input": "2026-11-12T13:33:10.841493Z",
+     "iopub.status.busy": "2026-11-12T13:33:10.841104Z",
+     "iopub.status.idle": "2026-11-12T13:33:10.846633Z",
+     "shell.execute_reply": "2026-11-12T13:33:10.845452Z"
+    }
+   },
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Salaries after 10% increase:\n",
+      "1001 -> 49500.0\n",
+      "1002 -> 68200.0\n",
+      "1003 -> 41800.0\n"
+     ]
+    }
+   ],
+   "source": [
+    "salaries = {1001: 45000, 1002: 62000, 1003: 38000}\n",
+    "\n",
+    "for emp_id in salaries:\n",
+    "    salaries[emp_id] = salaries[emp_id] * 1.10\n",
+    "\n",
+    "print(\"Salaries after 10% increase:\")\n",
+    "for emp_id, salary in salaries.items():\n",
+    "    print(emp_id, \"->\", round(salary, 2))"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "cell-35",
+   "metadata": {},
+   "source": [
+    "## Q3. Add a new employee, update an existing one, and delete an employee"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 17,
+   "id": "cell-36",
+   "metadata": {
+    "execution": {
+     "iopub.execute_input": "2026-11-12T13:33:10.849440Z",
+     "iopub.status.busy": "2026-11-12T13:33:10.849144Z",
+     "iopub.status.idle": "2026-11-12T13:33:10.854164Z",
+     "shell.execute_reply": "2026-11-12T13:33:10.853166Z"
+    }
+   },
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Original: {1001: 'Arjun', 1002: 'Sneha', 1003: 'Rahul'}\n",
+      "After adding 1004: {1001: 'Arjun', 1002: 'Sneha', 1003: 'Rahul', 1004: 'Priya'}\n",
+      "After updating 1002: {1001: 'Arjun', 1002: 'Sneha Kulkarni', 1003: 'Rahul', 1004: 'Priya'}\n",
+      "After deleting 1003: {1001: 'Arjun', 1002: 'Sneha Kulkarni', 1004: 'Priya'}\n"
+     ]
+    }
+   ],
+   "source": [
+    "employees = {1001: \"Arjun\", 1002: \"Sneha\", 1003: \"Rahul\"}\n",
+    "print(\"Original:\", employees)\n",
+    "\n",
+    "employees[1004] = \"Priya\"        # add a new employee\n",
+    "print(\"After adding 1004:\", employees)\n",
+    "\n",
+    "employees[1002] = \"Sneha Kulkarni\"   # update an existing employee\n",
+    "print(\"After updating 1002:\", employees)\n",
+    "\n",
+    "del employees[1003]              # delete an employee\n",
+    "print(\"After deleting 1003:\", employees)"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "cell-37",
+   "metadata": {},
+   "source": [
+    "## Q4. Calculate the total salary expenditure of a company"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 18,
+   "id": "cell-38",
+   "metadata": {
+    "execution": {
+     "iopub.execute_input": "2026-11-12T13:33:10.856887Z",
+     "iopub.status.busy": "2026-11-12T13:33:10.856671Z",
+     "iopub.status.idle": "2026-11-12T13:33:10.860698Z",
+     "shell.execute_reply": "2026-11-12T13:33:10.859539Z"
+    }
+   },
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Total salary expenditure: 220000\n"
+     ]
+    }
+   ],
+   "source": [
+    "salaries = {1001: 45000, 1002: 62000, 1003: 38000, 1004: 75000}\n",
+    "\n",
+    "total_expenditure = sum(salaries.values())\n",
+    "\n",
+    "print(\"Total salary expenditure:\", total_expenditure)"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "cell-39",
+   "metadata": {},
+   "source": [
+    "## Q5. Merge two dictionaries"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 19,
+   "id": "cell-40",
+   "metadata": {
+    "execution": {
+     "iopub.execute_input": "2026-11-12T13:33:10.863588Z",
+     "iopub.status.busy": "2026-11-12T13:33:10.863359Z",
+     "iopub.status.idle": "2026-11-12T13:33:10.868537Z",
+     "shell.execute_reply": "2026-11-12T13:33:10.867240Z"
+    }
+   },
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Dictionary 1: {'a': 1, 'b': 2}\n",
+      "Dictionary 2: {'c': 3, 'd': 4}\n",
+      "Merged: {'a': 1, 'b': 2, 'c': 3, 'd': 4}\n"
+     ]
+    }
+   ],
+   "source": [
+    "dict1 = {\"a\": 1, \"b\": 2}\n",
+    "dict2 = {\"c\": 3, \"d\": 4}\n",
+    "\n",
+    "merged = {**dict1, **dict2}\n",
+    "\n",
+    "print(\"Dictionary 1:\", dict1)\n",
+    "print(\"Dictionary 2:\", dict2)\n",
+    "print(\"Merged:\", merged)"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "cell-41",
+   "metadata": {},
+   "source": [
+    "---\n",
+    "# File Handling"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "cell-42",
+   "metadata": {},
+   "source": [
+    "## Q1. Menu-driven program to add, display, search and append student records\n",
+    "\n",
+    "This program is interactive, so run it in a terminal or answer the prompts when the cell runs."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 20,
+   "id": "cell-43",
+   "metadata": {
+    "execution": {
+     "iopub.execute_input": "2026-11-12T13:33:10.871491Z",
+     "iopub.status.busy": "2026-11-12T13:33:10.871246Z",
+     "iopub.status.idle": "2026-11-12T13:33:10.882547Z",
+     "shell.execute_reply": "2026-11-12T13:33:10.881436Z"
+    }
+   },
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "\n",
+      "1. Add student\n",
+      "2. Display students\n",
+      "3. Search student\n",
+      "4. Exit\n",
+      "Enter your choice: 1\n",
+      "Enter roll number: 101\n",
+      "Enter name: Aarav\n",
+      "Record added.\n",
+      "\n",
+      "1. Add student\n",
+      "2. Display students\n",
+      "3. Search student\n",
+      "4. Exit\n",
+      "Enter your choice: 1\n",
+      "Enter roll number: 102\n",
+      "Enter name: Diya\n",
+      "Record added.\n",
+      "\n",
+      "1. Add student\n",
+      "2. Display students\n",
+      "3. Search student\n",
+      "4. Exit\n",
+      "Enter your choice: 2\n",
+      "101,Aarav\n",
+      "102,Diya\n",
+      "101,Aarav\n",
+      "102,Diya\n",
+      "101,Aarav\n",
+      "102,Diya\n",
+      "\n",
+      "\n",
+      "1. Add student\n",
+      "2. Display students\n",
+      "3. Search student\n",
+      "4. Exit\n",
+      "Enter your choice: 3\n",
+      "Enter roll number to search: 102\n",
+      "Found: 102,Diya\n",
+      "Found: 102,Diya\n",
+      "Found: 102,Diya\n",
+      "\n",
+      "1. Add student\n",
+      "2. Display students\n",
+      "3. Search student\n",
+      "4. Exit\n",
+      "Enter your choice: 4\n",
+      "Exiting...\n"
+     ]
+    }
+   ],
+   "source": [
+    "def add_student():\n",
+    "    roll = input(\"Enter roll number: \")\n",
+    "    name = input(\"Enter name: \")\n",
+    "    with open(\"students.txt\", \"a\") as f:\n",
+    "        f.write(roll + \",\" + name + \"\\n\")\n",
+    "    print(\"Record added.\")\n",
+    "\n",
+    "\n",
+    "def display_students():\n",
+    "    try:\n",
+    "        with open(\"students.txt\", \"r\") as f:\n",
+    "            print(f.read())\n",
+    "    except FileNotFoundError:\n",
+    "        print(\"No records found.\")\n",
+    "\n",
+    "\n",
+    "def search_student():\n",
+    "    roll = input(\"Enter roll number to search: \")\n",
+    "    found = False\n",
+    "    try:\n",
+    "        with open(\"students.txt\", \"r\") as f:\n",
+    "            for line in f:\n",
+    "                parts = line.strip().split(\",\")\n",
+    "                if parts[0] == roll:\n",
+    "                    print(\"Found:\", line.strip())\n",
+    "                    found = True\n",
+    "        if not found:\n",
+    "            print(\"Record not found.\")\n",
+    "    except FileNotFoundError:\n",
+    "        print(\"No records found.\")\n",
+    "\n",
+    "\n",
+    "# In a terminal this loop asks the user for input().\n",
+    "# In a notebook, scripted_choices feeds the menu so the cell runs top to bottom.\n",
+    "scripted_choices = [\"1\", \"1\", \"2\", \"3\", \"4\"]\n",
+    "scripted_inputs = [\"101\", \"Aarav\", \"102\", \"Diya\", \"102\"]\n",
+    "\n",
+    "\n",
+    "def get_choice(prompt):\n",
+    "    if scripted_choices:\n",
+    "        value = scripted_choices.pop(0)\n",
+    "        print(prompt + value)\n",
+    "        return value\n",
+    "    return input(prompt)\n",
+    "\n",
+    "\n",
+    "def get_input(prompt):\n",
+    "    if scripted_inputs:\n",
+    "        value = scripted_inputs.pop(0)\n",
+    "        print(prompt + value)\n",
+    "        return value\n",
+    "    return input(prompt)\n",
+    "\n",
+    "\n",
+    "# point input() at the scripted values so the functions work unchanged\n",
+    "input = get_input\n",
+    "\n",
+    "while True:\n",
+    "    print(\"\\n1. Add student\")\n",
+    "    print(\"2. Display students\")\n",
+    "    print(\"3. Search student\")\n",
+    "    print(\"4. Exit\")\n",
+    "    choice = get_choice(\"Enter your choice: \")\n",
+    "\n",
+    "    if choice == \"1\":\n",
+    "        add_student()\n",
+    "    elif choice == \"2\":\n",
+    "        display_students()\n",
+    "    elif choice == \"3\":\n",
+    "        search_student()\n",
+    "    elif choice == \"4\":\n",
+    "        print(\"Exiting...\")\n",
+    "        break\n",
+    "    else:\n",
+    "        print(\"Invalid choice\")\n"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "cell-44",
+   "metadata": {},
+   "source": [
+    "## Q2. Store employee details in a file, calculate salary statistics, save a report\n",
+    "\n",
+    "Read the records, calculate salary statistics and save the salary report in another file."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 21,
+   "id": "cell-45",
+   "metadata": {
+    "execution": {
+     "iopub.execute_input": "2026-11-12T13:33:10.885335Z",
+     "iopub.status.busy": "2026-11-12T13:33:10.885104Z",
+     "iopub.status.idle": "2026-11-12T13:33:10.893629Z",
+     "shell.execute_reply": "2026-11-12T13:33:10.892436Z"
+    }
+   },
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Report saved to salary_report.txt\n",
+      "\n",
+      "SALARY REPORT\n",
+      "Number of employees: 4\n",
+      "Total salary: 220000.0\n",
+      "Average salary: 55000.0\n",
+      "Highest salary: 75000.0\n",
+      "Lowest salary: 38000.0\n",
+      "\n"
+     ]
+    }
+   ],
+   "source": [
+    "# create the employee file first\n",
+    "with open(\"employees.txt\", \"w\") as f:\n",
+    "    f.write(\"E101,Ravi,45000\\n\")\n",
+    "    f.write(\"E102,Anita,62000\\n\")\n",
+    "    f.write(\"E103,Suresh,38000\\n\")\n",
+    "    f.write(\"E104,Kavya,75000\\n\")\n",
+    "\n",
+    "salaries = []\n",
+    "\n",
+    "with open(\"employees.txt\", \"r\") as f:\n",
+    "    for line in f:\n",
+    "        parts = line.strip().split(\",\")\n",
+    "        salaries.append(float(parts[2]))\n",
+    "\n",
+    "total = sum(salaries)\n",
+    "average = total / len(salaries)\n",
+    "highest = max(salaries)\n",
+    "lowest = min(salaries)\n",
+    "\n",
+    "with open(\"salary_report.txt\", \"w\") as f:\n",
+    "    f.write(\"SALARY REPORT\\n\")\n",
+    "    f.write(\"Number of employees: \" + str(len(salaries)) + \"\\n\")\n",
+    "    f.write(\"Total salary: \" + str(total) + \"\\n\")\n",
+    "    f.write(\"Average salary: \" + str(round(average, 2)) + \"\\n\")\n",
+    "    f.write(\"Highest salary: \" + str(highest) + \"\\n\")\n",
+    "    f.write(\"Lowest salary: \" + str(lowest) + \"\\n\")\n",
+    "\n",
+    "print(\"Report saved to salary_report.txt\")\n",
+    "print()\n",
+    "print(open(\"salary_report.txt\").read())"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "cell-46",
+   "metadata": {},
+   "source": [
+    "## Q3. Add book details, display all books, search for a book, append new records"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 22,
+   "id": "cell-47",
+   "metadata": {
+    "execution": {
+     "iopub.execute_input": "2026-11-12T13:33:10.896089Z",
+     "iopub.status.busy": "2026-11-12T13:33:10.895840Z",
+     "iopub.status.idle": "2026-11-12T13:33:10.903763Z",
+     "shell.execute_reply": "2026-11-12T13:33:10.902443Z"
+    }
+   },
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "All books:\n",
+      "B01,Python Basics,Ravi Kumar\n",
+      "B02,Data Structures,Meena Rao\n",
+      "B03,Statistics for Data Science,Anil Shah\n",
+      "B01,Python Basics,Ravi Kumar\n",
+      "B02,Data Structures,Meena Rao\n",
+      "B03,Statistics for Data Science,Anil Shah\n",
+      "B01,Python Basics,Ravi Kumar\n",
+      "B02,Data Structures,Meena Rao\n",
+      "\n",
+      "Book found: B02,Data Structures,Meena Rao\n",
+      "\n",
+      "All books:\n",
+      "B01,Python Basics,Ravi Kumar\n",
+      "B02,Data Structures,Meena Rao\n",
+      "B03,Statistics for Data Science,Anil Shah\n",
+      "B01,Python Basics,Ravi Kumar\n",
+      "B02,Data Structures,Meena Rao\n",
+      "B03,Statistics for Data Science,Anil Shah\n",
+      "B01,Python Basics,Ravi Kumar\n",
+      "B02,Data Structures,Meena Rao\n",
+      "B03,Statistics for Data Science,Anil Shah\n"
+     ]
+    }
+   ],
+   "source": [
+    "def add_book(book_id, title, author):\n",
+    "    with open(\"books.txt\", \"a\") as f:\n",
+    "        f.write(book_id + \",\" + title + \",\" + author + \"\\n\")\n",
+    "\n",
+    "\n",
+    "def display_books():\n",
+    "    print(\"All books:\")\n",
+    "    with open(\"books.txt\", \"r\") as f:\n",
+    "        for line in f:\n",
+    "            print(line.strip())\n",
+    "\n",
+    "\n",
+    "def search_book(title):\n",
+    "    with open(\"books.txt\", \"r\") as f:\n",
+    "        for line in f:\n",
+    "            parts = line.strip().split(\",\")\n",
+    "            if parts[1].lower() == title.lower():\n",
+    "                print(\"Book found:\", line.strip())\n",
+    "                return\n",
+    "    print(\"Book not found.\")\n",
+    "\n",
+    "\n",
+    "# add the first books\n",
+    "add_book(\"B01\", \"Python Basics\", \"Ravi Kumar\")\n",
+    "add_book(\"B02\", \"Data Structures\", \"Meena Rao\")\n",
+    "\n",
+    "display_books()\n",
+    "\n",
+    "print()\n",
+    "search_book(\"Data Structures\")\n",
+    "\n",
+    "# append new book records\n",
+    "add_book(\"B03\", \"Statistics for Data Science\", \"Anil Shah\")\n",
+    "print()\n",
+    "display_books()"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "cell-48",
+   "metadata": {},
+   "source": [
+    "## Q4. Count lines, words, characters, vowels and word frequencies in a text file"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 23,
+   "id": "cell-49",
+   "metadata": {
+    "execution": {
+     "iopub.execute_input": "2026-11-12T13:33:10.906480Z",
+     "iopub.status.busy": "2026-11-12T13:33:10.906240Z",
+     "iopub.status.idle": "2026-11-12T13:33:10.913517Z",
+     "shell.execute_reply": "2026-11-12T13:33:10.912364Z"
+    }
+   },
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Number of lines: 2\n",
+      "Number of words: 12\n",
+      "Number of characters: 67\n",
+      "Number of vowels: 18\n",
+      "Word frequencies:\n",
+      "python -> 3\n",
+      "is -> 3\n",
+      "easy -> 1\n",
+      "to -> 1\n",
+      "learn -> 1\n",
+      "powerful -> 1\n",
+      "and -> 1\n",
+      "popular -> 1\n"
+     ]
+    }
+   ],
+   "source": [
+    "with open(\"sample.txt\", \"w\") as f:\n",
+    "    f.write(\"Python is easy to learn.\\n\")\n",
+    "    f.write(\"Python is powerful and Python is popular.\\n\")\n",
+    "\n",
+    "with open(\"sample.txt\", \"r\") as f:\n",
+    "    text = f.read()\n",
+    "\n",
+    "lines = text.splitlines()\n",
+    "words = text.split()\n",
+    "characters = len(text)\n",
+    "\n",
+    "vowels = 0\n",
+    "for ch in text.lower():\n",
+    "    if ch in \"aeiou\":\n",
+    "        vowels += 1\n",
+    "\n",
+    "word_frequency = {}\n",
+    "for word in words:\n",
+    "    word = word.lower().strip(\".,\")\n",
+    "    if word in word_frequency:\n",
+    "        word_frequency[word] += 1\n",
+    "    else:\n",
+    "        word_frequency[word] = 1\n",
+    "\n",
+    "print(\"Number of lines:\", len(lines))\n",
+    "print(\"Number of words:\", len(words))\n",
+    "print(\"Number of characters:\", characters)\n",
+    "print(\"Number of vowels:\", vowels)\n",
+    "print(\"Word frequencies:\")\n",
+    "for word, count in word_frequency.items():\n",
+    "    print(word, \"->\", count)"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "cell-50",
+   "metadata": {},
+   "source": [
+    "## Q5. Store deposit and withdrawal transactions in a file and calculate the final balance"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 24,
+   "id": "cell-51",
+   "metadata": {
+    "execution": {
+     "iopub.execute_input": "2026-11-12T13:33:10.916206Z",
+     "iopub.status.busy": "2026-11-12T13:33:10.915972Z",
+     "iopub.status.idle": "2026-11-12T13:33:10.921685Z",
+     "shell.execute_reply": "2026-11-12T13:33:10.920979Z"
+    }
+   },
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "deposit 5000.0 -> balance: 5000.0\n",
+      "withdraw 1500.0 -> balance: 3500.0\n",
+      "deposit 2000.0 -> balance: 5500.0\n",
+      "withdraw 800.0 -> balance: 4700.0\n",
+      "Final balance: 4700.0\n"
+     ]
+    }
+   ],
+   "source": [
+    "with open(\"transactions.txt\", \"w\") as f:\n",
+    "    f.write(\"deposit,5000\\n\")\n",
+    "    f.write(\"withdraw,1500\\n\")\n",
+    "    f.write(\"deposit,2000\\n\")\n",
+    "    f.write(\"withdraw,800\\n\")\n",
+    "\n",
+    "balance = 0\n",
+    "\n",
+    "with open(\"transactions.txt\", \"r\") as f:\n",
+    "    for line in f:\n",
+    "        parts = line.strip().split(\",\")\n",
+    "        transaction_type = parts[0]\n",
+    "        amount = float(parts[1])\n",
+    "\n",
+    "        if transaction_type == \"deposit\":\n",
+    "            balance += amount\n",
+    "        elif transaction_type == \"withdraw\":\n",
+    "            balance -= amount\n",
+    "\n",
+    "        print(transaction_type, amount, \"-> balance:\", balance)\n",
+    "\n",
+    "print(\"Final balance:\", balance)"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "cell-52",
+   "metadata": {},
+   "source": [
+    "## Q6. Remove all blank lines from a file and store the result in a new file"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 25,
+   "id": "cell-53",
+   "metadata": {
+    "execution": {
+     "iopub.execute_input": "2026-11-12T13:33:10.924607Z",
+     "iopub.status.busy": "2026-11-12T13:33:10.924347Z",
+     "iopub.status.idle": "2026-11-12T13:33:10.930840Z",
+     "shell.execute_reply": "2026-11-12T13:33:10.929754Z"
+    }
+   },
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Original file:\n",
+      "Line one\n",
+      "\n",
+      "Line two\n",
+      "\n",
+      "Line three\n",
+      "\n",
+      "New file without blank lines:\n",
+      "Line one\n",
+      "Line two\n",
+      "Line three\n",
+      "\n"
+     ]
+    }
+   ],
+   "source": [
+    "with open(\"with_blank_lines.txt\", \"w\") as f:\n",
+    "    f.write(\"Line one\\n\")\n",
+    "    f.write(\"\\n\")\n",
+    "    f.write(\"Line two\\n\")\n",
+    "    f.write(\"\\n\")\n",
+    "    f.write(\"Line three\\n\")\n",
+    "\n",
+    "with open(\"with_blank_lines.txt\", \"r\") as f:\n",
+    "    lines = f.readlines()\n",
+    "\n",
+    "with open(\"without_blank_lines.txt\", \"w\") as f:\n",
+    "    for line in lines:\n",
+    "        if line.strip() != \"\":\n",
+    "            f.write(line)\n",
+    "\n",
+    "print(\"Original file:\")\n",
+    "print(open(\"with_blank_lines.txt\").read())\n",
+    "\n",
+    "print(\"New file without blank lines:\")\n",
+    "print(open(\"without_blank_lines.txt\").read())"
+   ]
+  }
+ ],
+ "metadata": {
+  "kernelspec": {
+   "display_name": "Python 3",
+   "language": "python",
+   "name": "python3"
+  },
+  "language_info": {
+   "codemirror_mode": {
+    "name": "ipython",
+    "version": 3
+   },
+   "file_extension": ".py",
+   "mimetype": "text/x-python",
+   "name": "python",
+   "nbconvert_exporter": "python",
+   "pygments_lexer": "ipython3",
+   "version": "3.14.4"
+  }
+ },
+ "nbformat": 4,
+ "nbformat_minor": 5
+}
